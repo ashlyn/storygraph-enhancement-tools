@@ -148,7 +148,7 @@
     };
 
     const insertLinks = () => {
-        chrome.storage.sync.get({
+        browser.storage.sync.get({
             librarySettings: {
                 libraryLinksEnabled: true,
                 libraryPlatform: DEFAULT_LIBRARY_PLATFORM,

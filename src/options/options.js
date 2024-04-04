@@ -117,7 +117,7 @@ const saveOptions = () => {
 
     const ebooksSearchLinksEnabled = document.getElementById(EBOOKS_LINKS_ENABLED_SELECTOR).checked;
 
-    chrome.storage.sync.set({
+    browser.storage.sync.set({
         librarySettings: {
             libraryLinksEnabled: libraryLinksEnabled,
             libraryPlatform: libraryPlatform,
@@ -149,7 +149,7 @@ const updateLibraryNameInputDisplay = (shouldDisplay) => {
 };
 
 const restoreOptions = () => {
-    chrome.storage.sync.get({
+    browser.storage.sync.get({
         librarySettings: {
             libraryLinksEnabled: true,
             libraryPlatform: DEFAULT_LIBRARY_PLATFORM,

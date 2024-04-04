@@ -1,5 +1,13 @@
 *.pem
 *.crx
 .DS_Store
+
+# Ignore the dist folder
 dist.zip
 dist/**
+chrome/**
+firefox/**
+*_dist.zip
+
+node_modules/**
+external/**

@@ -1,4 +1,8 @@
-const { OnInstalledReason } = chrome.runtime;
+if (chrome) {
+    chrome.scripting.executeScript({files: ["external/browser-polyfill.js"]});
+}
+
+const { OnInstalledReason } = browser.runtime;
 
 const previousMajorVersions = [1];
 
@@ -12,7 +16,7 @@ const INSTALL_REASON_URLS = {
 };
 
 const openNewTab = (url) => {
-    chrome.tabs.create({
+    browser.tabs.create({
         url: url,
     });
 };
@@ -36,12 +40,12 @@ const handleOnInstalledEvent = ({ reason, previousVersion = '' }) => {
     const url = urlBuilder(previousMajorVersion);
     if (url) openNewTab(url);
 
-    chrome.contextMenus.create(searchContextMenuCreateProperties);
+    browser.contextMenus.create(searchContextMenuCreateProperties);
 };
 
-chrome.runtime.onInstalled.addListener(handleOnInstalledEvent);
+browser.runtime.onInstalled.addListener(handleOnInstalledEvent);
 
-chrome.contextMenus.onClicked.addListener(
+browser.contextMenus.onClicked.addListener(
     (info) => {
         const { menuItemId, selectionText } = info;
         switch (menuItemId) {
